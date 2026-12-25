@@ -1,121 +1,595 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
 st.set_page_config(
-    page_title="Programme Discovery Dashboard",
+    page_title="Cybersecurity Programme Discovery",
     layout="wide"
 )
 
-st.title("Programme Discovery & Business Case")
+# ---------------------------
+# SIDEBAR NAVIGATION
+# ---------------------------
 
-st.caption(
-    "IIIT Hyderabad – Digital Education Programme"
+st.sidebar.title("Programme Discovery")
+
+page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Overview",
+        "Market Opportunity",
+        "Target Audience",
+        "Competitor Analysis",
+        "Proposed Programme",
+        "Learning Modules",
+        "Revenue Simulation",
+        "Launch Roadmap",
+        "Sources & Assumptions"
+    ]
 )
 
-st.header(
-    "AI-Powered Cyber Defence & Security Operations"
-)
+st.sidebar.divider()
 
-st.write(
-    "A proposed executive programme for "
-    "cybersecurity professionals and technology leaders."
-)
+st.sidebar.caption("IIIT Hyderabad")
+st.sidebar.caption("Cybersecurity Programme Discovery")
+st.sidebar.caption("Strategic Business Case")
 
-# Sidebar inputs
+# ---------------------------
+# OVERVIEW
+# ---------------------------
 
-st.sidebar.header("Programme Assumptions")
+if page == "Overview":
 
-fee = st.sidebar.number_input(
-    "Programme Fee (₹)",
-    min_value=50000,
-    max_value=300000,
-    value=120000,
-    step=5000
-)
+    st.title("AI-Powered Cyber Defence & Security Operations")
 
-cohort = st.sidebar.slider(
-    "Expected Cohort Size",
-    min_value=10,
-    max_value=100,
-    value=40
-)
+    st.caption(
+        "Proposed Executive Education Programme"
+    )
 
-duration = st.sidebar.selectbox(
-    "Programme Duration",
-    ["3 Months", "4 Months", "6 Months"],
-    index=1
-)
+    st.info("Status: Market Validation Required")
 
-# Revenue calculation
+    col1, col2, col3, col4 = st.columns(4)
 
-revenue = fee * cohort
+    col1.metric("Duration", "4 Months")
+    col2.metric("Indicative Fee", "₹1.20 Lakh")
+    col3.metric("Pilot Cohort", "40")
+    col4.metric("Gross Revenue Potential", "₹48 Lakh")
 
-# Executive metrics
+    st.divider()
 
-col1, col2, col3 = st.columns(3)
+    st.subheader("Strategic Opportunity")
 
-col1.metric("Programme Fee", f"₹{fee:,.0f}")
+    st.write("""
+    Organisations are increasingly exploring artificial
+    intelligence to strengthen cybersecurity operations.
 
-col2.metric("Expected Participants", cohort)
+    At the same time, AI adoption introduces new security
+    challenges, including risks associated with generative
+    AI, large language models and AI-enabled systems.
 
-col3.metric("Projected Gross Revenue", f"₹{revenue:,.0f}")
+    This creates a potential opportunity for an executive
+    programme combining cybersecurity, artificial intelligence
+    and practical security operations.
+    """)
 
-st.divider()
+    st.subheader("Proposed Value Proposition")
 
-# Scenario analysis
+    st.markdown("""
+    - AI-powered threat detection
+    - Intelligent security operations
+    - Securing Generative AI and LLM applications
+    - AI-assisted incident response
+    - Hands-on cybersecurity projects
+    """)
 
-st.subheader("Commercial Scenario Analysis")
+    st.subheader("Executive Recommendation")
 
-df = pd.DataFrame({
-    "Scenario": [
-        "Conservative",
-        "Base Case",
-        "Optimistic"
-    ],
-    "Participants": [25, 40, 60]
-})
+    st.success("""
+    Proceed with structured market validation before
+    committing to a full programme launch.
+    """)
 
-df["Programme Fee"] = fee
+# ---------------------------
+# MARKET OPPORTUNITY
+# ---------------------------
 
-df["Projected Revenue"] = (
-    df["Participants"] * fee
-)
+elif page == "Market Opportunity":
 
-st.dataframe(df, use_container_width=True)
+    st.title("Market Opportunity")
 
-fig = px.bar(
-    df,
-    x="Scenario",
-    y="Projected Revenue",
-    text="Projected Revenue",
-    title="Revenue Potential by Cohort Size"
-)
+    st.subheader("Why this opportunity matters")
 
-fig.update_traces(texttemplate="₹%{text:,.0f}")
+    st.markdown("""
+    ### 1. AI-enabled cybersecurity
 
-st.plotly_chart(fig, use_container_width=True)
+    Explore how AI is transforming threat detection,
+    security analytics and incident response.
 
-st.info(
-    "All projections are illustrative and "
-    "subject to market validation."
-)
+    ### 2. Emerging AI security risks
 
-st.subheader("Proposed Target Audience")
+    Evaluate enterprise requirements for securing
+    generative AI, LLMs and AI applications.
 
-st.markdown("""
-- Cybersecurity Managers
-- SOC Analysts and Team Leads
-- Cloud Security Professionals
-- Information Security Managers
-- Technology Risk Professionals
-""")
+    ### 3. Workforce capability gap
 
-st.subheader("Strategic Recommendation")
+    Investigate whether cybersecurity professionals
+    require structured upskilling in AI-enabled security.
 
-st.write(
-    "Validate enterprise demand, competitor pricing, "
-    "curriculum differentiation and customer willingness "
-    "to pay before launching the programme."
+    ### 4. Enterprise training opportunity
+
+    Validate demand from BFSI, GCCs, technology
+    companies and cybersecurity service providers.
+    """)
+
+    st.warning("""
+    Market size and demand indicators will be added
+    after collecting verifiable research sources.
+    """)
+
+# ---------------------------
+# TARGET AUDIENCE
+# ---------------------------
+
+elif page == "Target Audience":
+
+    st.title("Target Audience")
+
+    audience = pd.DataFrame({
+        "Segment": [
+            "SOC Analysts and Team Leads",
+            "Cybersecurity Managers",
+            "Cloud Security Professionals",
+            "Information Security Managers",
+            "Technology Risk Professionals"
+        ],
+        "Proposed Experience": [
+            "3–7 years",
+            "5–12 years",
+            "3–10 years",
+            "5–15 years",
+            "5–12 years"
+        ],
+        "Potential Need": [
+            "AI-powered threat detection",
+            "AI security strategy",
+            "Securing cloud and AI workloads",
+            "Enterprise AI security",
+            "AI-related technology risk"
+        ]
+    })
+
+    st.dataframe(
+        audience,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.subheader("Priority Enterprise Segments")
+
+    st.markdown("""
+    - Banking, Financial Services and Insurance
+    - Global Capability Centres
+    - IT and technology services
+    - Cybersecurity consulting firms
+    - Large enterprise security teams
+    """)
+
+    st.caption(
+        "Audience segments are proposed hypotheses "
+        "and require customer validation."
+    )
+
+# ---------------------------
+# COMPETITOR ANALYSIS
+# ---------------------------
+
+elif page == "Competitor Analysis":
+
+    st.title("Competitor Analysis")
+
+    st.write("""
+    Benchmark existing cybersecurity and AI-related
+    programmes against the proposed offering.
+    """)
+
+    st.subheader("Proposed Benchmarking Framework")
+
+    competitors = pd.DataFrame({
+        "Evaluation Criteria": [
+            "Programme duration",
+            "Programme fee",
+            "Target audience",
+            "AI integration",
+            "Hands-on projects",
+            "Institutional positioning",
+            "Learning format"
+        ],
+        "Status": [
+            "Pending research"
+        ] * 7
+    })
+
+    st.dataframe(
+        competitors,
+        hide_index=True,
+        use_container_width=True
+    )
+
+    st.info("""
+    Verified competitor names, fees and programme
+    details will be populated during market research.
+    """)
+
+# ---------------------------
+# PROPOSED PROGRAMME
+# ---------------------------
+
+elif page == "Proposed Programme":
+
+    st.title("Proposed Programme")
+
+    st.subheader(
+        "Executive Programme in AI-Powered "
+        "Cyber Defence & Security Operations"
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.markdown("""
+        **Programme Duration**
+
+        4 months
+
+        **Indicative Programme Fee**
+
+        ₹1,20,000 per participant
+
+        **Proposed Target Experience**
+
+        3–12 years
+        """)
+
+    with col2:
+
+        st.markdown("""
+        **Proposed Format**
+
+        Weekend / blended learning
+
+        **Proposed Pedagogy**
+
+        Concepts, labs, case studies and capstone
+
+        **Primary Audience**
+
+        Cybersecurity and technology professionals
+        """)
+
+    st.subheader("Programme Differentiation")
+
+    st.markdown("""
+    - Combination of AI and cybersecurity
+    - Practical security operations orientation
+    - Focus on emerging AI security risks
+    - Enterprise-oriented use cases
+    - Applied capstone project
+    """)
+
+    st.caption(
+        "All programme specifications are proposed "
+        "and subject to institutional approval."
+    )
+
+# ---------------------------
+# LEARNING MODULES
+# ---------------------------
+
+elif page == "Learning Modules":
+
+    st.title("Proposed Curriculum")
+
+    modules = [
+        {
+            "month": "Month 1",
+            "title": "Enterprise Cybersecurity Foundations",
+            "topics": """
+            - Cybersecurity architecture
+            - Threat landscape
+            - Security operations fundamentals
+            - Risk management and governance
+            """
+        },
+        {
+            "month": "Month 2",
+            "title": "AI-Powered Threat Detection",
+            "topics": """
+            - Machine learning for cybersecurity
+            - Anomaly detection
+            - Security analytics
+            - AI-enabled threat intelligence
+            """
+        },
+        {
+            "month": "Month 3",
+            "title": "Securing Generative AI",
+            "topics": """
+            - LLM security fundamentals
+            - Prompt injection awareness
+            - AI application security
+            - Enterprise AI risk management
+            """
+        },
+        {
+            "month": "Month 4",
+            "title": "Incident Response and Capstone",
+            "topics": """
+            - AI-assisted incident response
+            - Security automation concepts
+            - Enterprise case studies
+            - Applied capstone project
+            """
+        }
+    ]
+
+    for module in modules:
+
+        with st.expander(
+            module["month"] + " | " + module["title"]
+        ):
+
+            st.markdown(module["topics"])
+
+    st.caption(
+        "Proposed curriculum outline; not an approved "
+        "IIIT Hyderabad syllabus."
+    )
+
+# ---------------------------
+# REVENUE SIMULATION
+# ---------------------------
+
+elif page == "Revenue Simulation":
+
+    st.title("Commercial Viability & Revenue Simulation")
+
+    st.sidebar.subheader("Commercial Inputs")
+
+    fee = st.sidebar.number_input(
+        "Programme Fee (₹)",
+        min_value=50000,
+        max_value=300000,
+        value=120000,
+        step=5000
+    )
+
+    cohort = st.sidebar.slider(
+        "Cohort Size",
+        10,
+        100,
+        40
+    )
+
+    discount = st.sidebar.slider(
+        "Average Discount (%)",
+        0,
+        30,
+        0
+    )
+
+    cost = st.sidebar.number_input(
+        "Estimated Programme Cost (₹)",
+        min_value=0,
+        value=2000000,
+        step=100000
+    )
+
+    net_fee = fee * (1 - discount / 100)
+
+    revenue = net_fee * cohort
+
+    contribution = revenue - cost
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Gross Fee Revenue",
+        f"₹{revenue / 100000:.2f} L"
+    )
+
+    col2.metric(
+        "Estimated Programme Cost",
+        f"₹{cost / 100000:.2f} L"
+    )
+
+    col3.metric(
+        "Estimated Contribution",
+        f"₹{contribution / 100000:.2f} L"
+    )
+
+    st.divider()
+
+    st.subheader("Revenue Scenario Analysis")
+
+    scenarios = pd.DataFrame({
+        "Scenario": [
+            "Conservative",
+            "Base Case",
+            "Optimistic"
+        ],
+        "Participants": [25, 40, 60]
+    })
+
+    scenarios["Revenue"] = (
+        scenarios["Participants"] * net_fee
+    )
+
+    scenarios["Contribution"] = (
+        scenarios["Revenue"] - cost
+    )
+
+    display_df = scenarios.copy()
+
+    display_df["Revenue"] = display_df[
+        "Revenue"
+    ].apply(lambda x: f"₹{x / 100000:.2f} L")
+
+    display_df["Contribution"] = display_df[
+        "Contribution"
+    ].apply(lambda x: f"₹{x / 100000:.2f} L")
+
+    st.dataframe(
+        display_df,
+        hide_index=True,
+        use_container_width=True
+    )
+
+    fig = px.bar(
+        scenarios,
+        x="Scenario",
+        y="Revenue",
+        color="Scenario",
+        text="Revenue",
+        title="Revenue Potential by Cohort Size"
+    )
+
+    fig.update_traces(
+        texttemplate="₹%{text:,.0f}"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    if net_fee > 0:
+
+        import math
+
+        breakeven = math.ceil(cost / net_fee)
+
+        st.metric(
+            "Break-even Participants",
+            breakeven
+        )
+
+    st.warning("""
+    Commercial assumptions are illustrative.
+    The default ₹20 lakh cost is a placeholder,
+    not a validated institutional budget.
+    Revenue excludes GST. Contribution is before
+    any unmodelled costs.
+    """)
+
+# ---------------------------
+# LAUNCH ROADMAP
+# ---------------------------
+
+elif page == "Launch Roadmap":
+
+    st.title("90-Day Validation Roadmap")
+
+    roadmap = pd.DataFrame({
+        "Timeline": [
+            "Days 1–15",
+            "Days 16–30",
+            "Days 31–45",
+            "Days 46–60",
+            "Days 61–75",
+            "Days 76–90"
+        ],
+        "Activity": [
+            "Market and competitor research",
+            "Enterprise customer discovery",
+            "Curriculum validation",
+            "Pricing and commercial validation",
+            "GTM and pilot planning",
+            "Final go/no-go recommendation"
+        ],
+        "Expected Output": [
+            "Market opportunity assessment",
+            "Customer demand insights",
+            "Validated curriculum priorities",
+            "Commercial business case",
+            "Pilot launch plan",
+            "Executive decision"
+        ]
+    })
+
+    st.dataframe(
+        roadmap,
+        hide_index=True,
+        use_container_width=True
+    )
+
+    st.subheader("Proposed Success Criteria")
+
+    st.markdown("""
+    - Evidence of demand from enterprise stakeholders
+    - Clear differentiation from competing programmes
+    - Validation of willingness to pay
+    - Feasible faculty and delivery model
+    - Commercially viable pilot cohort
+    """)
+
+# ---------------------------
+# SOURCES & ASSUMPTIONS
+# ---------------------------
+
+elif page == "Sources & Assumptions":
+
+    st.title("Sources & Assumptions")
+
+    assumptions = pd.DataFrame({
+        "Parameter": [
+            "Programme duration",
+            "Indicative fee",
+            "Pilot cohort",
+            "Base case revenue",
+            "Validation period",
+            "Programme cost"
+        ],
+        "Value": [
+            "4 months",
+            "₹1,20,000",
+            "40 participants",
+            "₹48,00,000",
+            "90 days",
+            "₹20,00,000"
+        ],
+        "Status": [
+            "Proposed",
+            "Proposed",
+            "Proposed",
+            "Calculated",
+            "Proposed",
+            "Illustrative placeholder"
+        ]
+    })
+
+    st.dataframe(
+        assumptions,
+        hide_index=True,
+        use_container_width=True
+    )
+
+    st.subheader("Research Sources")
+
+    st.info("""
+    This section will contain clickable links to
+    industry reports, competitor programme pages,
+    market research and enterprise validation findings.
+    """)
+
+    st.subheader("Key Risks")
+
+    st.markdown("""
+    - Overlap with existing IIIT Hyderabad offerings
+    - Competition from established programmes
+    - Unvalidated willingness to pay
+    - Faculty and laboratory availability
+    - Participant acquisition cost
+    - Curriculum relevance to enterprise needs
+    """)
 )

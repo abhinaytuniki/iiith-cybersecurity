@@ -179,7 +179,7 @@ elif page == "Target Audience":
 
     st.title("Target Audience")
 
-    audience = pd.DataFrame({
+        audience = pd.DataFrame({
         "Segment": [
             "SOC Analysts and Team Leads",
             "Cybersecurity Managers",
@@ -187,19 +187,26 @@ elif page == "Target Audience":
             "Information Security Managers",
             "Technology Risk Professionals"
         ],
-        "Proposed Experience": [
+        "Experience": [
             "3–7 years",
             "5–12 years",
             "3–10 years",
-            "5–15 years",
+            "5–12 years",
             "5–12 years"
         ],
-        "Potential Need": [
-            "AI-powered threat detection",
-            "AI security strategy",
-            "Securing cloud and AI workloads",
-            "Enterprise AI security",
-            "AI-related technology risk"
+        "Priority": [
+            "Primary",
+            "Primary",
+            "Secondary",
+            "Secondary",
+            "Secondary"
+        ],
+        "Learning Need": [
+            "AI-enabled threat detection and incident response",
+            "AI-powered security operations and team capability",
+            "Security of AI-enabled cloud applications",
+            "Enterprise AI security strategy",
+            "Emerging AI security risks and controls"
         ]
     })
 
@@ -217,6 +224,20 @@ elif page == "Target Audience":
     - IT and technology services
     - Cybersecurity consulting firms
     - Large enterprise security teams
+    """)
+    st.subheader("Buyer and Learner Personas")
+
+    st.markdown("""
+    **Learner**
+    - Cybersecurity and SOC professionals
+    - Mid-career technology professionals
+    - Professionals transitioning into AI security
+
+    **Decision Maker**
+    - Chief Information Security Officer (CISO)
+    - Head of Cybersecurity
+    - Head of Learning and Development
+    - Business Unit Head
     """)
 
     st.caption(

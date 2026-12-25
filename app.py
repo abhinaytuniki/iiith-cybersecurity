@@ -171,10 +171,6 @@ elif page == "Market Opportunity":
         "emerging capability gap."
     )
 
-    st.caption(
-        "These findings indicate industry demand, "
-        "not validated demand for the proposed programme."
-    )
 # ---------------------------
 # TARGET AUDIENCE
 # ---------------------------

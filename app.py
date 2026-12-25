@@ -185,27 +185,156 @@ elif page == "Competitor Analysis":
 
     st.title("Competitor Analysis")
 
-    st.write("""
-    Benchmark existing cybersecurity and AI-related
-    programmes against the proposed offering.
+    st.write(
+        "Benchmarking AI and cybersecurity "
+        "executive programmes in India."
+    )
+
+    # Competitor benchmarking
+
+    st.subheader("Competitor Landscape")
+
+    competitor_data = pd.DataFrame({
+        "Institution": [
+            "IIT Delhi",
+            "IIT Hyderabad",
+            "IIT Kharagpur",
+            "IIIT Hyderabad (Proposed)"
+        ],
+        "Programme": [
+            "Cybersecurity and AI",
+            "Cybersecurity x GenAI",
+            "AI-Enabled Cybersecurity",
+            "AI-Powered Cyber Defence"
+        ],
+        "Duration": [
+            "6 months",
+            "4 months / 7 weekends*",
+            "8 months",
+            "4 months (Proposed)"
+        ],
+        "Fee (INR)": [
+            140000,
+            125000,
+            140000,
+            120000
+        ],
+        "Fee Status": [
+            "Published",
+            "Published",
+            "Published",
+            "Assumption"
+        ]
+    })
+
+    st.dataframe(
+        competitor_data,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "Published fees exclude GST. "
+        "The IIIT Hyderabad fee and duration "
+        "are proposed assumptions."
+    )
+
+    st.warning(
+        "IIT Hyderabad lists four months in its "
+        "programme overview but seven weekends "
+        "in its published schedule and brochure."
+    )
+
+    # Fee comparison
+
+    st.subheader("Programme Fee Comparison")
+
+    fig = px.bar(
+        competitor_data,
+        x="Institution",
+        y="Fee (INR)",
+        color="Fee Status",
+        text="Fee (INR)",
+        title="Published Fees vs Proposed Fee",
+        labels={"Fee (INR)": "Programme Fee (₹)"}
+    )
+
+    fig.update_traces(
+        texttemplate="₹%{text:,.0f}",
+        textposition="outside"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    # Positioning
+
+    st.subheader("Competitor Positioning")
+
+    st.markdown("""
+    - **IIT Delhi:** Cybersecurity, AI security,
+      agentic attack surfaces and regulatory depth.
+    - **IIT Hyderabad:** AI-powered cybersecurity,
+      threat detection and adversarial AI.
+    - **IIT Kharagpur:** AI-enabled cybersecurity,
+      hands-on tools and practical projects.
     """)
 
-    st.subheader("Proposed Benchmarking Framework")
+    # Strategic hypothesis
 
-    competitors = pd.DataFrame({
-        "Evaluation Criteria": [
-            "Programme duration",
-            "Programme fee",
-            "Target audience",
-            "AI integration",
-            "Hands-on projects",
-            "Institutional positioning",
-            "Learning format"
-        ],
-        "Status": [
-            "Pending research"
-        ] * 7
-    })
+    st.subheader("Potential Differentiation")
+
+    st.info(
+        "Explore enterprise-focused AI-powered "
+        "security operations rather than another "
+        "general cybersecurity programme."
+    )
+
+    st.markdown("""
+    Potential focus areas:
+
+    - AI-assisted Security Operations Centre (SOC)
+    - Threat detection and alert prioritisation
+    - Security automation and orchestration
+    - Incident response simulations
+    - Securing enterprise GenAI applications
+    - Enterprise-sponsored capstone projects
+    """)
+
+    # Internal portfolio overlap
+
+    st.subheader("Internal Portfolio Check")
+
+    st.warning(
+        "IIIT Hyderabad and ISAC announced an "
+        "MoU in December 2026. Their first joint "
+        "programme in AI & Cyber Security Product "
+        "Management is tentatively planned for "
+        "February 2027."
+    )
+
+    st.write(
+        "Validate curriculum overlap and faculty "
+        "availability before recommending a "
+        "separate programme."
+    )
+
+    # Sources
+
+    st.subheader("Sources and References")
+
+    st.markdown("""
+    1. [IIT Delhi – Cybersecurity and AI]
+       (https://cepqip.iitd.ac.in/post/program/certificate-programme-in-cybersecurity-and-ai)
+
+    2. [IIT Hyderabad – Cybersecurity x GenAI]
+       (https://aicybercourse.ai.iith.ac.in/)
+
+    3. [IIT Kharagpur – AI-Enabled Cybersecurity]
+       (https://www.futurense.com/iit-kharagpur/pg-certificate-in-ai-enabled-cybersecurity)
+
+    4. [IIIT Hyderabad – ISAC Partnership]
+       (https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
+    """)
 
     st.dataframe(
         competitors,

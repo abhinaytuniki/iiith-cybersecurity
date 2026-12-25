@@ -119,7 +119,62 @@ elif page == "Market Opportunity":
     companies and cybersecurity service providers.
     """)
 
-  
+      st.subheader("Industry Demand Indicators")
+
+    st.caption(
+        "Source: DSCI–SANS, Indian Cyber Security "
+        "Skilling Landscape 2025–2026"
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Critical AI Security Skills",
+        "83%"
+    )
+
+    col2.metric(
+        "Demand for AI Security Engineers",
+        "78%"
+    )
+
+    col3.metric(
+        "Limited Talent Availability",
+        "73%"
+    )
+
+    col4, col5 = st.columns(2)
+
+    col4.metric(
+        "Practical Skills Gap",
+        "63%"
+    )
+
+    col5.metric(
+        "Active AI/GenAI Projects",
+        "62%"
+    )
+
+    st.subheader("Strategic Implication")
+
+    st.write(
+        "The findings indicate a growing need for "
+        "specialised cybersecurity capabilities as "
+        "enterprises integrate AI into their "
+        "technology environments."
+    )
+
+    st.write(
+        "An executive programme combining AI-enabled "
+        "cyber defence, practical security operations "
+        "and AI system security could address this "
+        "emerging capability gap."
+    )
+
+    st.caption(
+        "These findings indicate industry demand, "
+        "not validated demand for the proposed programme."
+    )
 # ---------------------------
 # TARGET AUDIENCE
 # ---------------------------

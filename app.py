@@ -723,7 +723,7 @@ elif page == "Sources & Assumptions":
         use_container_width=True
     )
 
-   st.subheader("Research Sources")
+    st.subheader("Research Sources")
 
     st.markdown("""
     1. [IIT Delhi – Cybersecurity and AI](https://cepqip.iitd.ac.in/post/program/certificate-programme-in-cybersecurity-and-ai)
@@ -735,7 +735,6 @@ elif page == "Sources & Assumptions":
     4. [IIIT Hyderabad – ISAC Partnership](https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
     """)
 
-st.subheader("Key Risks")
 
     st.subheader("Key Risks")
 

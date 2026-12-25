@@ -299,7 +299,23 @@ elif page == "Competitor Analysis":
         use_container_width=True,
         hide_index=True
     )
+    st.subheader("Proposed Competitive Differentiation")
 
+    st.markdown("""
+    The proposed programme aims to differentiate
+    itself through:
+
+    - AI-powered security operations (SOC)
+    - Practical threat detection and incident response
+    - Security of GenAI, LLMs and AI applications
+    - Enterprise-focused hands-on capstone projects
+
+    **Positioning hypothesis:**
+
+    A practice-oriented executive programme designed
+    to help cybersecurity professionals use AI to
+    defend enterprises and secure AI-enabled systems.
+    """)
     st.caption(
         "Published fees exclude GST. "
         "The IIIT Hyderabad fee and duration "

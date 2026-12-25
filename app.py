@@ -119,7 +119,7 @@ elif page == "Market Opportunity":
     companies and cybersecurity service providers.
     """)
 
-      st.subheader("Industry Demand Indicators")
+    st.subheader("Industry Demand Indicators")
 
     st.caption(
         "Source: DSCI–SANS, Indian Cyber Security "

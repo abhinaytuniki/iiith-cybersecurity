@@ -62,7 +62,6 @@ page = option_menu(
     }
 )
 
-st.divider()
 
 st.divider()
 

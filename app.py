@@ -81,7 +81,6 @@ if page == "Overview":
         "Proposed Executive Education Programme"
     )
 
-    st.info("Status: Market Validation Required")
 
     col1, col2, col3 = st.columns(3)
 

@@ -317,30 +317,52 @@ elif page == "Competitor Analysis":
         "availability before recommending a "
         "separate programme."
     )
+# Competitor Analysis
 
-    # Sources
+st.subheader("Competitor Benchmarking")
 
-    st.subheader("Sources and References")
+competitors = pd.DataFrame({
+    "Institution": [
+        "IIT Delhi",
+        "IIT Hyderabad",
+        "IIT Kharagpur"
+    ],
+    "Programme": [
+        "Cybersecurity and AI",
+        "Cybersecurity x GenAI",
+        "AI-Enabled Cybersecurity"
+    ],
+    "Duration": [
+        "6 Months",
+        "4 Months",
+        "8 Months"
+    ],
+    "Indicative Fee": [
+        "₹1.40 Lakh",
+        "₹1.25 Lakh",
+        "₹1.40 Lakh"
+    ]
+})
 
-    st.markdown("""
-    1. [IIT Delhi – Cybersecurity and AI]
-       (https://cepqip.iitd.ac.in/post/program/certificate-programme-in-cybersecurity-and-ai)
+st.dataframe(
+    competitors,
+    hide_index=True,
+    use_container_width=True
+)
 
-    2. [IIT Hyderabad – Cybersecurity x GenAI]
-       (https://aicybercourse.ai.iith.ac.in/)
+# Sources
 
-    3. [IIT Kharagpur – AI-Enabled Cybersecurity]
-       (https://www.futurense.com/iit-kharagpur/pg-certificate-in-ai-enabled-cybersecurity)
+st.subheader("Sources and References")
 
-    4. [IIIT Hyderabad – ISAC Partnership]
-       (https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
-    """)
+st.markdown("""
+1. [IIT Delhi – Cybersecurity and AI](https://cepqip.iitd.ac.in/post/program/certificate-programme-in-cybersecurity-and-ai)
 
-    st.dataframe(
-        competitors,
-        hide_index=True,
-        use_container_width=True
-    )
+2. [IIT Hyderabad – Cybersecurity x GenAI](https://aicybercourse.ai.iith.ac.in/)
+
+3. [IIT Kharagpur – AI-Enabled Cybersecurity](https://www.futurense.com/iit-kharagpur/pg-certificate-in-ai-enabled-cybersecurity)
+
+4. [IIIT Hyderabad – ISAC Partnership](https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
+""")
 
     st.info("""
     Verified competitor names, fees and programme

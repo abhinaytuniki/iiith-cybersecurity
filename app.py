@@ -723,13 +723,19 @@ elif page == "Sources & Assumptions":
         use_container_width=True
     )
 
-    st.subheader("Research Sources")
+   st.subheader("Research Sources")
 
-    st.info("""
-    This section will contain clickable links to
-    industry reports, competitor programme pages,
-    market research and enterprise validation findings.
-    """)
+st.markdown("""
+1. [IIT Delhi – Cybersecurity and AI](https://cepqip.iitd.ac.in/post/program/certificate-programme-in-cybersecurity-and-ai)
+
+2. [IIT Hyderabad – Cybersecurity x GenAI](https://aicybercourse.ai.iith.ac.in/)
+
+3. [IIT Kharagpur – AI-Enabled Cybersecurity](https://www.futurense.com/iit-kharagpur/pg-certificate-in-ai-enabled-cybersecurity)
+
+4. [IIIT Hyderabad – ISAC Partnership](https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
+""")
+
+st.subheader("Key Risks")
 
     st.subheader("Key Risks")
 

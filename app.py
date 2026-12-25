@@ -48,13 +48,11 @@ if page == "Overview":
 
     st.info("Status: Market Validation Required")
 
-    col1, col2, col3, col4 = st.columns(4)
+    col1, col2, col3 = st.columns(3)
 
     col1.metric("Duration", "4 Months")
     col2.metric("Indicative Fee", "₹1.20 Lakh")
-    col3.metric("Pilot Cohort", "40")
-    col4.metric("Gross Revenue Potential", "₹48 Lakh")
-
+    col3.metric("Proposed Pilot Cohort", "40")
     st.divider()
 
     st.subheader("Strategic Opportunity")

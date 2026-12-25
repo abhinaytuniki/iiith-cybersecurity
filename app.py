@@ -592,4 +592,4 @@ elif page == "Sources & Assumptions":
     - Participant acquisition cost
     - Curriculum relevance to enterprise needs
     """)
-)
+

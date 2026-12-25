@@ -447,11 +447,6 @@ elif page == "Competitor Analysis":
     4. [IIIT Hyderabad – ISAC Partnership](https://www.isacfoundation.org/blog-iiit-hyderabad-isac-mou-ai-cyber-security-talent)
     """)
 
-    st.info("""
-    Verified competitor names, fees and programme
-    details will be populated during market research.
-    """)
-
 # ---------------------------
 # PROPOSED PROGRAMME
 # ---------------------------

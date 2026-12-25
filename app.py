@@ -14,9 +14,9 @@ st.set_page_config(
 
 st.title("IIIT Hyderabad | Programme Discovery")
 
-page = st.radio(
-    "Navigation",
-    [
+page = option_menu(
+    menu_title=None,
+    options=[
         "Overview",
         "Market Opportunity",
         "Target Audience",
@@ -27,9 +27,42 @@ page = st.radio(
         "Launch Roadmap",
         "Sources & Assumptions"
     ],
-    horizontal=True,
-    label_visibility="collapsed"
+    icons=[
+        "house",
+        "graph-up-arrow",
+        "people",
+        "bar-chart",
+        "lightbulb",
+        "book",
+        "calculator",
+        "signpost",
+        "journal-text"
+    ],
+    default_index=0,
+    orientation="horizontal",
+    styles={
+        "container": {
+            "padding": "5px",
+            "background-color": "#f8f9fa"
+        },
+        "icon": {
+            "color": "#1E3A5F",
+            "font-size": "14px"
+        },
+        "nav-link": {
+            "font-size": "14px",
+            "text-align": "center",
+            "margin": "2px",
+            "--hover-color": "#e6edf5"
+        },
+        "nav-link-selected": {
+            "background-color": "#1E3A5F",
+            "color": "white"
+        }
+    }
 )
+
+st.divider()
 
 st.divider()
 

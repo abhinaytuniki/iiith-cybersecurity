@@ -178,8 +178,7 @@ elif page == "Market Opportunity":
 elif page == "Target Audience":
 
     st.title("Target Audience")
-
-        audience = pd.DataFrame({
+audience = pd.DataFrame({
         "Segment": [
             "SOC Analysts and Team Leads",
             "Cybersecurity Managers",

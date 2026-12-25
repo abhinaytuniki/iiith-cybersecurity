@@ -119,11 +119,7 @@ elif page == "Market Opportunity":
     companies and cybersecurity service providers.
     """)
 
-    st.warning("""
-    Market size and demand indicators will be added
-    after collecting verifiable research sources.
-    """)
-
+  
 # ---------------------------
 # TARGET AUDIENCE
 # ---------------------------

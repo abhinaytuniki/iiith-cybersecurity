@@ -8,12 +8,13 @@ st.set_page_config(
 )
 
 # ---------------------------
-# SIDEBAR NAVIGATION
-# ---------------------------
+# -----------------------------
+# TOP NAVIGATION
+# -----------------------------
 
-st.sidebar.title("Programme Discovery")
+st.title("IIIT Hyderabad | Programme Discovery")
 
-page = st.sidebar.radio(
+page = st.radio(
     "Navigation",
     [
         "Overview",
@@ -25,10 +26,12 @@ page = st.sidebar.radio(
         "Revenue Simulation",
         "Launch Roadmap",
         "Sources & Assumptions"
-    ]
+    ],
+    horizontal=True,
+    label_visibility="collapsed"
 )
 
-st.sidebar.divider()
+st.divider()
 
 st.sidebar.caption("IIIT Hyderabad")
 st.sidebar.caption("Cybersecurity Programme Discovery")
